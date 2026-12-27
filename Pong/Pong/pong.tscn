@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://bdqct5earoy4s"]
+
+[ext_resource type="PackedScene" uid="uid://cvkawfqj3tv1l" path="res://Player/player.tscn" id="1_7awr3"]
+[ext_resource type="Script" uid="uid://bxwrcej5tf47u" path="res://Pong/pong.gd" id="1_65jcq"]
+[ext_resource type="PackedScene" uid="uid://dbjo7yyqa0rue" path="res://Ball/ball.tscn" id="2_pgmio"]
+[ext_resource type="PackedScene" uid="uid://cmq8f72l4egsj" path="res://Computer/computer.tscn" id="3_p77of"]
+[ext_resource type="Texture2D" uid="uid://ravrmlp3weeb" path="res://assets/wall-horizontal.png" id="4_pgmio"]
+[ext_resource type="Texture2D" uid="uid://phgg44sst0hv" path="res://assets/wall-vertical.png" id="6_j30sr"]
+[ext_resource type="Texture2D" uid="uid://dlm4culcf0qpd" path="res://assets/middle-line.png" id="7_j30sr"]
+[ext_resource type="FontFile" uid="uid://c6jc8wvwc03ku" path="res://assets/alarm clock.ttf" id="8_uvh03"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p77of"]
+size = Vector2(1188, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uvh03"]
+size = Vector2(20, 614)
+
+[sub_resource type="LabelSettings" id="LabelSettings_uvh03"]
+font = ExtResource("8_uvh03")
+font_size = 60
+
+[node name="Pong" type="Node2D" unique_id=213185779]
+script = ExtResource("1_65jcq")
+
+[node name="Player" parent="." unique_id=1257262281 instance=ExtResource("1_7awr3")]
+
+[node name="Ball" parent="." unique_id=304638790 instance=ExtResource("2_pgmio")]
+
+[node name="Computer" parent="." unique_id=1033613434 instance=ExtResource("3_p77of")]
+
+[node name="TopWall" type="StaticBody2D" parent="." unique_id=722812220]
+position = Vector2(640, 40)
+
+[node name="Sprite2D" type="Sprite2D" parent="TopWall" unique_id=407755699]
+texture = ExtResource("4_pgmio")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall" unique_id=530096211]
+shape = SubResource("RectangleShape2D_p77of")
+
+[node name="BottomWall" type="StaticBody2D" parent="." unique_id=190649175]
+position = Vector2(640, 680)
+
+[node name="Sprite2D" type="Sprite2D" parent="BottomWall" unique_id=1209821284]
+texture = ExtResource("4_pgmio")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomWall" unique_id=639132591]
+shape = SubResource("RectangleShape2D_p77of")
+
+[node name="GoalLeft" type="Area2D" parent="." unique_id=1173460933]
+position = Vector2(56, 366)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="GoalLeft" unique_id=291428079]
+texture = ExtResource("6_j30sr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GoalLeft" unique_id=1506937536]
+position = Vector2(1, -6)
+shape = SubResource("RectangleShape2D_uvh03")
+
+[node name="GoalRight" type="Area2D" parent="." unique_id=1306908268]
+position = Vector2(1224, 366)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="GoalRight" unique_id=457774010]
+texture = ExtResource("6_j30sr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GoalRight" unique_id=930330449]
+position = Vector2(16, -6)
+shape = SubResource("RectangleShape2D_uvh03")
+
+[node name="MiddleLine" type="Sprite2D" parent="." unique_id=468816417]
+position = Vector2(640, 360)
+texture = ExtResource("7_j30sr")
+
+[node name="PlayerScore" type="Label" parent="." unique_id=1606375969]
+offset_left = 557.0
+offset_top = 68.0
+offset_right = 597.0
+offset_bottom = 91.0
+text = "0"
+label_settings = SubResource("LabelSettings_uvh03")
+horizontal_alignment = 1
+
+[node name="ComputerScore" type="Label" parent="." unique_id=1321044865]
+offset_left = 693.0
+offset_top = 67.0
+offset_right = 733.0
+offset_bottom = 131.0
+text = "0"
+label_settings = SubResource("LabelSettings_uvh03")
+horizontal_alignment = 1
+
+[connection signal="body_entered" from="GoalLeft" to="." method="_on_goal_left_body_entered"]
+[connection signal="body_entered" from="GoalRight" to="." method="_on_goal_right_body_entered"]

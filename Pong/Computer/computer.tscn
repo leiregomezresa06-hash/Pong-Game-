@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cmq8f72l4egsj"]
+
+[ext_resource type="Script" uid="uid://dtxl0infmxaa" path="res://Computer/computer.gd" id="1_pepyb"]
+[ext_resource type="Texture2D" uid="uid://bspjraayrmyk0" path="res://assets/paddle-red.png" id="1_rey4t"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tba8o"]
+radius = 12.0
+height = 106.0
+
+[node name="Computer" type="CharacterBody2D" unique_id=1257262281]
+position = Vector2(1180, 360)
+script = ExtResource("1_pepyb")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=309978518]
+rotation = 1.5707964
+texture = ExtResource("1_rey4t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=637297682]
+shape = SubResource("CapsuleShape2D_tba8o")
